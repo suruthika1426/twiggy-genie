@@ -1,11 +1,21 @@
 import json
+from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI
+from starlette.routing import Mount
 from auth import router
 from cart import router as cart_router
 from orders import router as order_router
+from mcp_server import mcp
 
-app = FastAPI()
+mcp_app = mcp.streamable_http_app(stateless_http=True, json_response=True)
+
+@asynccontextmanager
+async def lifespan(app):
+    async with mcp.session_manager.run():
+        yield
+
+app = FastAPI(lifespan=lifespan)
 app.include_router(router)
 app.include_router(cart_router)
 app.include_router(order_router)
@@ -24,19 +34,15 @@ def home():
 
 @app.get("/restaurants")
 def search_restaurants(city: str, min_rating: float = 0):
-    result = []
-    for r in restaurants:
-        if (r["city"].lower() == city.lower()
-                and r["rating"] >= min_rating
-                and r["is_open"]):
-            result.append(r)
+    result = [r for r in restaurants
+              if r["city"].lower() == city.lower()
+              and r["rating"] >= min_rating and r["is_open"]]
     return {"count": len(result), "restaurants": result}
 
 @app.get("/restaurants/{restaurant_id}/menu")
 def get_menu(restaurant_id: str):
-    menu = []
-    for d in dishes:
-        if d["restaurant_id"] == restaurant_id:
-            menu.append(d)
+    menu = [d for d in dishes if d["restaurant_id"] == restaurant_id]
     return {"count": len(menu), "dishes": menu}
 
+# keep this as the last line
+app.router.routes.append(Mount("/", app=mcp_app))
