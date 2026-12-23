@@ -1,8 +1,10 @@
 import json
 from pathlib import Path
 from fastapi import FastAPI
+from auth import router
 
 app = FastAPI()
+app.include_router(router)
 
 DATA = Path(__file__).parent.parent / "twiggy_genie_v1"
 
