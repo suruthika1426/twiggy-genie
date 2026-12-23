@@ -3,10 +3,12 @@ from pathlib import Path
 from fastapi import FastAPI
 from auth import router
 from cart import router as cart_router
+from orders import router as order_router
 
 app = FastAPI()
 app.include_router(router)
 app.include_router(cart_router)
+app.include_router(order_router)
 
 DATA = Path(__file__).parent.parent / "twiggy_genie_v1"
 
