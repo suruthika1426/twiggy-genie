@@ -2,9 +2,11 @@ import json
 from pathlib import Path
 from fastapi import FastAPI
 from auth import router
+from cart import router as cart_router
 
 app = FastAPI()
 app.include_router(router)
+app.include_router(cart_router)
 
 DATA = Path(__file__).parent.parent / "twiggy_genie_v1"
 
@@ -35,3 +37,4 @@ def get_menu(restaurant_id: str):
         if d["restaurant_id"] == restaurant_id:
             menu.append(d)
     return {"count": len(menu), "dishes": menu}
+
