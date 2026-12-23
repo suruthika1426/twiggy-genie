@@ -7,8 +7,10 @@ from auth import router
 from cart import router as cart_router
 from orders import router as order_router
 from mcp_server import mcp
+from agent import router as agent_router
 
 mcp_app = mcp.streamable_http_app(stateless_http=True, json_response=True)
+
 
 @asynccontextmanager
 async def lifespan(app):
@@ -19,6 +21,7 @@ app = FastAPI(lifespan=lifespan)
 app.include_router(router)
 app.include_router(cart_router)
 app.include_router(order_router)
+app.include_router(agent_router)
 
 DATA = Path(__file__).parent.parent / "twiggy_genie_v1"
 
@@ -46,3 +49,4 @@ def get_menu(restaurant_id: str):
 
 # keep this as the last line
 app.router.routes.append(Mount("/", app=mcp_app))
+

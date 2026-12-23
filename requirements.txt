@@ -1,3 +1,6 @@
 fastapi[standard]
 sqlalchemy
 mcp>=2,<3
+groq
+python-dotenv
+httpx

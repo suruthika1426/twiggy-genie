@@ -115,9 +115,9 @@ def get_menu(restaurant_id: str) -> list[DishOut]:
 
 @mcp.tool()
 def add_to_cart(dish_id: str, quantity: int = 1) -> CartOut:
-    """Add a dish to the cart."""
-    if not 1 <= quantity <= 20:
-        raise ToolError("Quantity must be 1 to 20")
+    """Add a dish. Use a negative quantity to reduce or remove."""
+    if quantity == 0 or abs(quantity) > 20:
+        raise ToolError("Quantity must be between -20 and 20, not 0")
     with session() as (db, user):
         return add_item(db, user, dish_id, quantity)
 

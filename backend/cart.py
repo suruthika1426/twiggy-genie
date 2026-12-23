@@ -47,15 +47,22 @@ def add_item(db, user, dish_id, quantity):
     dish = db.get(Dish, dish_id)
     if not dish:
         raise HTTPException(404, "Dish not found")
-    check_dish(user, dish, db.get(Restaurant, dish.restaurant_id))
-    for row in db.query(CartItem).filter_by(user_id=user.id):
-        if db.get(Dish, row.dish_id).restaurant_id != dish.restaurant_id:
-            raise HTTPException(400, "Cart has another restaurant. Clear it first")
     item = db.get(CartItem, (user.id, dish_id))
-    if item:
+    if quantity < 0:
+        if not item:
+            raise HTTPException(400, "Dish is not in the cart")
         item.quantity += quantity
+        if item.quantity <= 0:
+            db.delete(item)
     else:
-        db.add(CartItem(user_id=user.id, dish_id=dish_id, quantity=quantity))
+        check_dish(user, dish, db.get(Restaurant, dish.restaurant_id))
+        for row in db.query(CartItem).filter_by(user_id=user.id):
+            if db.get(Dish, row.dish_id).restaurant_id != dish.restaurant_id:
+                raise HTTPException(400, "Cart has another restaurant. Clear it first")
+        if item:
+            item.quantity += quantity
+        else:
+            db.add(CartItem(user_id=user.id, dish_id=dish_id, quantity=quantity))
     db.commit()
     return cart_summary(db, user)
 
