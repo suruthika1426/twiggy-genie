@@ -22,7 +22,8 @@ class AddItem(BaseModel):
 def check_dish(user, dish, restaurant):
     if not restaurant.is_open:
         raise HTTPException(400, "Restaurant is closed")
-    bad = {a.lower() for a in user.allergens} & {a.lower() for a in dish.allergens}
+    bad = ({a.strip().lower().rstrip("s") for a in user.allergens}
+           & {a.strip().lower().rstrip("s") for a in dish.allergens})
     if bad:
         raise HTTPException(400, f"Contains your allergen: {', '.join(bad)}")
     allowed = {
