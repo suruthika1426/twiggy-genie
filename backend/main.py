@@ -8,6 +8,7 @@ from cart import router as cart_router
 from orders import router as order_router
 from mcp_server import mcp
 from agent import router as agent_router
+from fastapi.responses import FileResponse
 
 mcp_app = mcp.streamable_http_app(stateless_http=True, json_response=True)
 
@@ -34,6 +35,9 @@ dishes = load("dishes.json")
 @app.get("/")
 def home():
     return {"restaurants": len(restaurants), "dishes": len(dishes)}
+@app.get("/genie")
+def genie():
+    return FileResponse(Path(__file__).parent / "index.html")
 
 @app.get("/restaurants")
 def search_restaurants(city: str, min_rating: float = 0):
