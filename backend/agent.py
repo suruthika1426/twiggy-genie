@@ -45,7 +45,10 @@ async def ask_llm(web, messages, tools):
         await asyncio.sleep(min(float(r.headers.get("retry-after", 10)), 30))
     if r.status_code != 200:
         raise RuntimeError(f"AI model error {r.status_code}: {r.text[:200]}")
-    return r.json()["choices"][0]["message"]
+    body = r.json()
+    message = body["choices"][0]["message"]
+    message["usage"] = body.get("usage") or {}
+    return message
 
 async def run(text, user_id, token):
     state = chats.setdefault(user_id, {"turns": [], "pending": None})
@@ -64,6 +67,7 @@ async def run(text, user_id, token):
                      for t in (await mcp.list_tools()).tools]
             for _ in range(8):
                 reply = await ask_llm(web, [{"role": "system", "content": SYSTEM}] + history + turn, tools)
+                yield {"type": "usage", **reply["usage"]}
                 calls = reply.get("tool_calls")
                 if not calls:
                     turn.append({"role": "assistant", "content": reply.get("content") or ""})
@@ -114,5 +118,8 @@ def chat(data: Message, user: User = Depends(current_user),
             async for event in run(data.message, user.id, cred.credentials):
                 yield json.dumps(event) + "\n"
         except Exception as e:
+
+            while isinstance(e, BaseExceptionGroup):
+                e = e.exceptions[0]
             yield json.dumps({"type": "error", "text": str(e)}) + "\n"
     return StreamingResponse(stream(), media_type="application/x-ndjson")
