@@ -1,5 +1,15 @@
 # Twiggy Genie
 
+
+## Live demo
+- Web app: https://twiggy-genie-r7vd.onrender.com/genie
+- API docs: https://twiggy-genie-r7vd.onrender.com/docs
+- MCP endpoint: https://twiggy-genie-r7vd.onrender.com/mcp
+
+To get a test token, send `POST /api/eval/token` from the API docs page and use the token as a Bearer token for `/mcp`.
+
+The free server sleeps when idle, so the first request can take about a minute.
+
 A food ordering backend with an AI chat agent. You can search restaurants, view menus, manage a cart and place orders through the API or by chatting with the agent.
 
 ## Features
