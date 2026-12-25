@@ -10,7 +10,7 @@ from mcp.client.streamable_http import streamable_http_client
 from auth import User, bearer, current_user
 
 router = APIRouter()
-MCP_URL = "http://127.0.0.1:8000/mcp"
+MCP_URL = f"http://127.0.0.1:{os.environ.get('PORT', '8000')}/mcp"
 MODEL = "openai/gpt-oss-120b"
 chats = {}
 

@@ -1,3 +1,4 @@
+import os
 from contextlib import contextmanager
 from typing import Optional
 from fastapi import HTTPException
@@ -15,7 +16,7 @@ from cart import add_item, cart_summary, check_dish
 from database import engine, Dish, Restaurant
 from datetime import datetime
 
-BASE_URL = "http://127.0.0.1:8000"
+BASE_URL = os.environ.get("RENDER_EXTERNAL_URL", "http://127.0.0.1:8000")
 RESOURCE = BASE_URL + "/mcp"
 
 class Verifier(TokenVerifier):

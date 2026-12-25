@@ -1,3 +1,5 @@
+import os
+from mcp.server.transport_security import TransportSecuritySettings
 import json
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -10,7 +12,12 @@ from mcp_server import mcp
 from agent import router as agent_router
 from fastapi.responses import FileResponse
 
-mcp_app = mcp.streamable_http_app(stateless_http=True, json_response=True)
+public = os.environ.get("RENDER_EXTERNAL_URL", "http://127.0.0.1:8000")
+security = TransportSecuritySettings(
+    allowed_hosts=[public.split("://")[1], "127.0.0.1:*", "localhost:*"],
+    allowed_origins=[public])
+mcp_app = mcp.streamable_http_app(stateless_http=True, json_response=True,
+                                  transport_security=security)
 
 
 @asynccontextmanager
