@@ -32,6 +32,7 @@ cd twiggy-genie
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+python backend/database.py
 ```
 
 Create a `.env` file in the project root with your Groq API key:
@@ -44,10 +45,10 @@ GROQ_API_KEY=your_key_here
 
 ```powershell
 cd backend
-python -m uvicorn main:app --reload
+python -m uvicorn main:app
 ```
 
-Open http://127.0.0.1:8000/docs. If port 8000 is unavailable, add `--port 8001` and use that port in the URL.
+Open http://127.0.0.1:8000/docs. Use port 8000.
 
 ## Using the chat agent
 
@@ -63,7 +64,15 @@ Open http://127.0.0.1:8000/docs. If port 8000 is unavailable, add `--port 8001` 
 The reply is streamed as NDJSON (one JSON object per line).
 
 ## Eval results
-Model: openai/gpt-oss-120b (Groq free plan). If the agent did not preview, the script sends one follow-up message.
-Runs: __ | Task success: __ | Constraint violations: __
-Avg tool calls: __ | Avg latency: __ (includes rate-limit waits)
-Tokens in/out: __ | Cost: 0
+Models: openai/gpt-oss-120b (intents 1-12), openai/gpt-oss-20b (intents 13-25), because of Groq free plan limits.
+If the agent did not preview, the script sends one follow-up message.
+
+- Runs: 25
+- Task success: 16/25
+- Constraint violations: 1
+- Average tool calls: 4.3
+- Average latency: 48.2s (includes rate-limit waits)
+- Tokens in/out: 207113/7265
+- Cost: 0 (free plan)
+- Failed intent ids: [4, 5, 13, 14, 15, 16, 20, 22, 23]
+- Runs with errors: 3

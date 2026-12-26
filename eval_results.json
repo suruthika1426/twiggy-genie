@@ -88,5 +88,173 @@
   "tokens_in": 9393,
   "tokens_out": 407,
   "errors": []
+ },
+ {
+  "id": 10,
+  "success": true,
+  "violations": [],
+  "tools": 2,
+  "seconds": 3.1,
+  "tokens_in": 2082,
+  "tokens_out": 180,
+  "errors": []
+ },
+ {
+  "id": 11,
+  "success": true,
+  "violations": [],
+  "tools": 0,
+  "seconds": 1.0,
+  "tokens_in": 532,
+  "tokens_out": 53,
+  "errors": []
+ },
+ {
+  "id": 12,
+  "success": true,
+  "violations": [],
+  "tools": 8,
+  "seconds": 80.5,
+  "tokens_in": 17452,
+  "tokens_out": 472,
+  "errors": []
+ },
+ {
+  "id": 13,
+  "success": false,
+  "violations": [],
+  "tools": 3,
+  "seconds": 8.3,
+  "tokens_in": 4621,
+  "tokens_out": 179,
+  "errors": [
+   "AI model error 400: {\"error\":{\"message\":\"Failed to parse tool call arguments as JSON\",\"type\":\"invalid_request_error\",\"code\":\"tool_use_failed\",\"failed_generation\":\"{\\\"name\\\": \\\"preview_order\\\", \\\"arguments\\\": {\\\"\\\"}\\\"}\"}}"
+  ]
+ },
+ {
+  "id": 14,
+  "success": false,
+  "violations": [
+   "max_total"
+  ],
+  "tools": 8,
+  "seconds": 79.2,
+  "tokens_in": 13344,
+  "tokens_out": 475,
+  "errors": []
+ },
+ {
+  "id": 15,
+  "success": false,
+  "violations": [],
+  "tools": 3,
+  "seconds": 48.4,
+  "tokens_in": 4558,
+  "tokens_out": 217,
+  "errors": [
+   "AI model error 400: {\"error\":{\"message\":\"Failed to parse tool call arguments as JSON\",\"type\":\"invalid_request_error\",\"code\":\"tool_use_failed\",\"failed_generation\":\"{\\\"name\\\": \\\"preview_order\\\", \\\"arguments\\\": {\\\"\\\"}\\\"}\"}}"
+  ]
+ },
+ {
+  "id": 16,
+  "success": false,
+  "violations": [],
+  "tools": 1,
+  "seconds": 9.8,
+  "tokens_in": 1724,
+  "tokens_out": 169,
+  "errors": []
+ },
+ {
+  "id": 17,
+  "success": true,
+  "violations": [],
+  "tools": 1,
+  "seconds": 4.8,
+  "tokens_in": 1109,
+  "tokens_out": 91,
+  "errors": []
+ },
+ {
+  "id": 18,
+  "success": true,
+  "violations": [],
+  "tools": 0,
+  "seconds": 7.2,
+  "tokens_in": 532,
+  "tokens_out": 49,
+  "errors": []
+ },
+ {
+  "id": 19,
+  "success": true,
+  "violations": [],
+  "tools": 1,
+  "seconds": 14.6,
+  "tokens_in": 1114,
+  "tokens_out": 100,
+  "errors": []
+ },
+ {
+  "id": 20,
+  "success": false,
+  "violations": [],
+  "tools": 3,
+  "seconds": 37.0,
+  "tokens_in": 4045,
+  "tokens_out": 179,
+  "errors": [
+   "AI model error 400: {\"error\":{\"message\":\"Failed to parse tool call arguments as JSON\",\"type\":\"invalid_request_error\",\"code\":\"tool_use_failed\",\"failed_generation\":\"{\\\"name\\\": \\\"preview_order\\\", \\\"arguments\\\": {\\\"\\\"}\\\"}\"}}"
+  ]
+ },
+ {
+  "id": 21,
+  "success": true,
+  "violations": [],
+  "tools": 5,
+  "seconds": 51.1,
+  "tokens_in": 9858,
+  "tokens_out": 317,
+  "errors": []
+ },
+ {
+  "id": 22,
+  "success": false,
+  "violations": [],
+  "tools": 2,
+  "seconds": 28.8,
+  "tokens_in": 2423,
+  "tokens_out": 161,
+  "errors": []
+ },
+ {
+  "id": 23,
+  "success": false,
+  "violations": [],
+  "tools": 1,
+  "seconds": 21.3,
+  "tokens_in": 1755,
+  "tokens_out": 152,
+  "errors": []
+ },
+ {
+  "id": 24,
+  "success": true,
+  "violations": [],
+  "tools": 1,
+  "seconds": 14.2,
+  "tokens_in": 1119,
+  "tokens_out": 78,
+  "errors": []
+ },
+ {
+  "id": 25,
+  "success": true,
+  "violations": [],
+  "tools": 1,
+  "seconds": 14.3,
+  "tokens_in": 1413,
+  "tokens_out": 148,
+  "errors": []
  }
 ]
