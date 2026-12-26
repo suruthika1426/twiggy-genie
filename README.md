@@ -61,3 +61,9 @@ Open http://127.0.0.1:8000/docs. If port 8000 is unavailable, add `--port 8001` 
 ```
 
 The reply is streamed as NDJSON (one JSON object per line).
+
+## Eval results
+Model: openai/gpt-oss-120b (Groq free plan). If the agent did not preview, the script sends one follow-up message.
+Runs: __ | Task success: __ | Constraint violations: __
+Avg tool calls: __ | Avg latency: __ (includes rate-limit waits)
+Tokens in/out: __ | Cost: 0

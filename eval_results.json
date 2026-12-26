@@ -1,0 +1,92 @@
+[
+ {
+  "id": 1,
+  "success": true,
+  "violations": [],
+  "tools": 7,
+  "seconds": 83.1,
+  "tokens_in": 18995,
+  "tokens_out": 434,
+  "errors": []
+ },
+ {
+  "id": 2,
+  "success": true,
+  "violations": [],
+  "tools": 5,
+  "seconds": 52.6,
+  "tokens_in": 8271,
+  "tokens_out": 346,
+  "errors": []
+ },
+ {
+  "id": 3,
+  "success": true,
+  "violations": [],
+  "tools": 8,
+  "seconds": 136.4,
+  "tokens_in": 19066,
+  "tokens_out": 436,
+  "errors": []
+ },
+ {
+  "id": 4,
+  "success": false,
+  "violations": [],
+  "tools": 4,
+  "seconds": 43.4,
+  "tokens_in": 6629,
+  "tokens_out": 232,
+  "errors": []
+ },
+ {
+  "id": 5,
+  "success": false,
+  "violations": [],
+  "tools": 13,
+  "seconds": 149.8,
+  "tokens_in": 24767,
+  "tokens_out": 696,
+  "errors": []
+ },
+ {
+  "id": 6,
+  "success": true,
+  "violations": [],
+  "tools": 6,
+  "seconds": 91.2,
+  "tokens_in": 15595,
+  "tokens_out": 433,
+  "errors": []
+ },
+ {
+  "id": 7,
+  "success": true,
+  "violations": [],
+  "tools": 6,
+  "seconds": 53.2,
+  "tokens_in": 10228,
+  "tokens_out": 511,
+  "errors": []
+ },
+ {
+  "id": 8,
+  "success": true,
+  "violations": [],
+  "tools": 13,
+  "seconds": 154.5,
+  "tokens_in": 26488,
+  "tokens_out": 750,
+  "errors": []
+ },
+ {
+  "id": 9,
+  "success": true,
+  "violations": [],
+  "tools": 6,
+  "seconds": 16.4,
+  "tokens_in": 9393,
+  "tokens_out": 407,
+  "errors": []
+ }
+]
