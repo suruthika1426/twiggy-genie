@@ -1,4 +1,5 @@
 import os
+import math
 from mcp.server.transport_security import TransportSecuritySettings
 import json
 from contextlib import asynccontextmanager
@@ -47,10 +48,27 @@ def genie():
     return FileResponse(Path(__file__).parent / "index.html")
 
 @app.get("/restaurants")
-def search_restaurants(city: str, min_rating: float = 0):
-    result = [r for r in restaurants
-              if r["city"].lower() == city.lower()
-              and r["rating"] >= min_rating and r["is_open"]]
+def search_restaurants(city: str, cuisine: str = "", veg: bool = False,
+                       max_price: float = 100000, min_rating: float = 0,
+                       max_eta: float = 100000):
+    local = [r for r in restaurants if r["city"].lower() == city.lower()]
+    result = []
+    for r in local:
+        if not r["is_open"] or r["rating"] < min_rating:
+            continue
+        if cuisine.lower() not in str(r["cuisine"]).lower():
+            continue
+        menu = [d for d in dishes if d["restaurant_id"] == r["id"]
+                and d["price"] <= max_price and (not veg or d["veg_type"] == "veg")]
+        if not menu:
+            continue
+        lat = sum(x["lat"] for x in local) / len(local)
+        lng = sum(x["lng"] for x in local) / len(local)
+        travel = math.hypot((r["lat"] - lat) * 111,
+                            (r["lng"] - lng) * 111 * math.cos(math.radians(lat))) / 25 * 60
+        eta = round(min(d["prep_minutes"] for d in menu) + travel)
+        if eta <= max_eta:
+            result.append({**r, "eta_minutes": eta})
     return {"count": len(result), "restaurants": result}
 
 @app.get("/restaurants/{restaurant_id}/menu")
