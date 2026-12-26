@@ -38,14 +38,14 @@ def load_key():
     return key
 
 async def ask_llm(web, messages, tools):
-    for _ in range(3):
+    for model in (MODEL, "openai/gpt-oss-20b", MODEL):
         r = await web.post("https://api.groq.com/openai/v1/chat/completions",
                            headers={"Authorization": f"Bearer {load_key()}"},
-                           json={"model": MODEL, "messages": messages, "tools": tools,
+                           json={"model": model, "messages": messages, "tools": tools,
                                  "reasoning_effort": "low"})
         if r.status_code != 429:
             break
-        await asyncio.sleep(min(float(r.headers.get("retry-after", 10)), 30))
+        await asyncio.sleep(min(float(r.headers.get("retry-after", 10)), 10))
     if r.status_code != 200:
         raise RuntimeError(f"AI model error {r.status_code}: {r.text[:200]}")
     body = r.json()
